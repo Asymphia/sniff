@@ -5,7 +5,7 @@ import PerfumeFilters from "@/components/perfumes/perfume-filters"
 
 const PerfumesPage = () => {
     return (
-        <main className="container space-y-14">
+        <div className="container space-y-14">
             <PageHeader
                 header="Perfumes"
                 description="10 results in total"
@@ -20,7 +20,7 @@ const PerfumesPage = () => {
                     ))
                 }
             </section>
-        </main>
+        </div>
     )
 }
 

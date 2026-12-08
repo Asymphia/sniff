@@ -2,6 +2,8 @@ import { ReactNode } from "react"
 import { Metadata } from "next"
 import  { Instrument_Sans } from "next/font/google"
 import "./globals.css"
+import Menu from "@/components/layout/menu"
+import Footer from "@/components/layout/footer"
 
 export const metadata: Metadata = {
     title: "Sniff",
@@ -18,7 +20,13 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
   return (
       <html lang="en" className={ InstrumentSansFont.variable }>
         <body>
-          { children }
+            <Menu />
+
+            <main className="my-32">
+                { children }
+            </main>
+
+            <Footer />
         </body>
       </html>
   )
