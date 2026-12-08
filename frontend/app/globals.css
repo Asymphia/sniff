@@ -65,6 +65,19 @@
     outline: 2px solid var(--foreground);
     outline-offset: 3px;
   }
+
+  a, button {
+    transition: opacity .2s ease-in-out;
+    cursor: pointer;
+  }
+
+  a:hover, button:hover {
+    opacity: 0.8;
+  }
+
+  a:active, button:active {
+    opacity: 0.6;
+  }
 }
 
 @utility container {

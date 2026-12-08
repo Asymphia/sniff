@@ -1,7 +1,7 @@
 import { perfumes } from "@/lib/dummy_data"
-import PerfumeCard from "@/components/perfumes/perfume-card"
 import PageHeader from "@/components/ui/page-header"
 import PerfumeFilters from "@/components/perfumes/perfume-filters"
+import PerfumeGrid from "@/components/perfumes/perfume-grid"
 
 const PerfumesPage = () => {
     return (
@@ -13,13 +13,7 @@ const PerfumesPage = () => {
 
             <PerfumeFilters />
 
-            <section className="grid grid-cols-3 gap-6">
-                {
-                    perfumes.map((perfume, i) => (
-                        <PerfumeCard perfume={ perfume } key={ i } />
-                    ))
-                }
-            </section>
+            <PerfumeGrid perfumes={ perfumes } />
         </div>
     )
 }

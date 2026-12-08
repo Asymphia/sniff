@@ -2,7 +2,7 @@ import Link from "next/link"
 
 const Logo = () => {
     return (
-        <Link href="/">
+        <Link href="/" className="w-fit">
             <h2 className="text-2xl">
                 Sniff
             </h2>

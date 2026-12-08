@@ -7,7 +7,7 @@ const NavButtons = () => {
                 Log in
             </button>
 
-            <Button>
+            <Button size="small">
                 Join
             </Button>
         </div>
