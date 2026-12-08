@@ -1,3 +1,4 @@
+
 import { StaticImageData } from "next/image"
 import dummyImg from "@/assets/dummy_img.webp"
 
@@ -8,6 +9,8 @@ export type Perfume = {
     scent: string
     rating: number
     isFavourite: boolean
+    year: number
+    gender: "men" | "women" | "unisex"
 }
 
 export const perfumes: Perfume[] = [
@@ -18,6 +21,8 @@ export const perfumes: Perfume[] = [
         scent: "Fresh",
         rating: 4.8,
         isFavourite: true,
+        year: 2015,
+        gender: "men",
     },
     {
         name: "Bleu de Chanel",
@@ -26,6 +31,8 @@ export const perfumes: Perfume[] = [
         scent: "Citrus",
         rating: 4.9,
         isFavourite: false,
+        year: 2010,
+        gender: "men",
     },
     {
         name: "Acqua di Gio",
@@ -34,6 +41,8 @@ export const perfumes: Perfume[] = [
         scent: "Aquatic",
         rating: 4.7,
         isFavourite: true,
+        year: 1996,
+        gender: "men",
     },
     {
         name: "Eros",
@@ -42,6 +51,8 @@ export const perfumes: Perfume[] = [
         scent: "Mint",
         rating: 4.6,
         isFavourite: false,
+        year: 2012,
+        gender: "men",
     },
     {
         name: "Black Opium",
@@ -50,6 +61,8 @@ export const perfumes: Perfume[] = [
         scent: "Coffee",
         rating: 4.8,
         isFavourite: true,
+        year: 2014,
+        gender: "women",
     },
     {
         name: "Libre",
@@ -58,6 +71,8 @@ export const perfumes: Perfume[] = [
         scent: "Lavender",
         rating: 4.7,
         isFavourite: false,
+        year: 2019,
+        gender: "women",
     },
     {
         name: "La Vie Est Belle",
@@ -66,6 +81,8 @@ export const perfumes: Perfume[] = [
         scent: "Iris",
         rating: 4.9,
         isFavourite: true,
+        year: 2012,
+        gender: "women",
     },
     {
         name: "Stronger With You",
@@ -74,6 +91,8 @@ export const perfumes: Perfume[] = [
         scent: "Chestnut",
         rating: 4.6,
         isFavourite: false,
+        year: 2017,
+        gender: "men",
     },
     {
         name: "Good Girl",
@@ -82,6 +101,8 @@ export const perfumes: Perfume[] = [
         scent: "Jasmine",
         rating: 4.8,
         isFavourite: true,
+        year: 2016,
+        gender: "women",
     },
     {
         name: "Oud Wood",
@@ -90,5 +111,7 @@ export const perfumes: Perfume[] = [
         scent: "Oud",
         rating: 4.7,
         isFavourite: false,
+        year: 2007,
+        gender: "unisex",
     },
 ]

@@ -7,7 +7,7 @@ interface SwitchProps {
 
 const Switch = ({ elements, active }: SwitchProps) => {
     return (
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
             {
                 elements.map((el, i) => (
                     <SwitchButton

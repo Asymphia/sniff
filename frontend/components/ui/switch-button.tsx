@@ -5,7 +5,10 @@ interface SwitchButtonProps {
 
 const  SwitchButton = ({ element, isActive }: SwitchButtonProps) => {
     return (
-        <button className="border border-[#111] rounded-full px-3 py-1">
+        <button
+            className={`border rounded-full px-5 py-1.5 pb-2 leading-tight
+                ${ isActive ? "border-primary bg-primary text-background" : "border-border bg-background text-primary" } `}
+        >
             { element }
         </button>
     )

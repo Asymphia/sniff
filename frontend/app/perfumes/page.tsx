@@ -13,7 +13,7 @@ const PerfumesPage = () => {
 
             <PerfumeFilters />
 
-            <section className="grid grid-cols-3 gap-4">
+            <section className="grid grid-cols-3 gap-6">
                 {
                     perfumes.map((perfume, i) => (
                         <PerfumeCard perfume={ perfume } key={ i } />

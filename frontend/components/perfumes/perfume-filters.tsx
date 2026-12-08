@@ -1,14 +1,25 @@
 import Switch from "@/components/ui/switch"
+import SearchBar from "@/components/ui/search-bar"
 
 const PerfumeFilters = () => {
-    const scents = ["All", "Floral", "Woody", "Citrus", "Oriental"]
+    const families = ["All", "Floral", "Woody", "Citrus", "Oriental"]
+    const genders = ["All", "Men", "Woman", "Unisex"]
 
     return (
-        <div>
-            <Switch
-                elements={ scents }
-                active={ scents[0] }
-            />
+        <div className="space-y-4">
+            <div className="space-y-3">
+                <Switch
+                    elements={ families }
+                    active={ families[0] }
+                />
+
+                <Switch
+                    elements={ genders }
+                    active={ genders[0] }
+                />
+            </div>
+
+            <SearchBar />
         </div>
     )
 }

@@ -4,15 +4,25 @@
   color-scheme: dark;
 
   --primary: #ffffff;
+  --text-muted: #8e8e93;
+
   --background: #000000;
 
-  --container-max: 1440px;
+  --border: #262628;
+  --tile: #151516;
+
+  --container-max: 90rem;
   --gutter-x: clamp(1rem, 4vw, 2.5rem);
 }
 
 @theme inline {
   --color-primary: var(--primary);
+  --color-text-muted: var(--text-muted);
+
   --color-background: var(--background);
+
+  --color-border: var(--border);
+  --color-tile: var(--tile);
 
   --font-instrument-sans: var(--font-instrument-sans);
 }
@@ -48,6 +58,11 @@
   ::selection {
     background-color: var(--primary);
     color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
   }
 }
 

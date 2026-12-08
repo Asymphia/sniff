@@ -6,13 +6,13 @@ interface PageHeaderProps {
 const PageHeader = ({ header, description }: PageHeaderProps) => {
     return (
         <header>
-            <h1 className="text-9xl mb-2">
+            <h1 className="text-9xl mb-3">
                 { header }
             </h1>
 
             {
                 description && (
-                    <p>
+                    <p className="text-text-muted">
                         { description }
                     </p>
                 )
