@@ -1,4 +1,4 @@
-import Button from "@/components/ui/button";
+import Button from "@/components/ui/button"
 
 const SearchBar = ({ searchButton=false }: { searchButton?: boolean }) => {
     return (

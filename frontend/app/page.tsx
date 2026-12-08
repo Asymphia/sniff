@@ -6,7 +6,7 @@ import Cta from "@/components/home/cta"
 
 const HomePage = () => {
   return (
-      <div className="container space-y-32">
+      <div className="container space-y-32 my-32">
           <div className="space-y-20">
               <HomeHeader />
 

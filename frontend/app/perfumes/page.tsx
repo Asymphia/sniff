@@ -5,7 +5,7 @@ import PerfumeGrid from "@/components/perfumes/perfume-grid"
 
 const PerfumesPage = () => {
     return (
-        <div className="container space-y-14">
+        <div className="container space-y-14 my-32">
             <PageHeader
                 header="Perfumes"
                 description="10 results in total"

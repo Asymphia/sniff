@@ -22,7 +22,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
         <body>
             <Menu />
 
-            <main className="my-32">
+            <main>
                 { children }
             </main>
 
