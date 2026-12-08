@@ -4,7 +4,7 @@ import { HeartIcon } from "@heroicons/react/24/outline"
 
 const PerfumeCard = ({ perfume }: { perfume: Perfume }) => {
     return (
-        <div className="">
+        <div>
             <div className="bg-[#111] rounded-md min-h-100 flex items-end relative">
                 <Image
                     src={ perfume.image }

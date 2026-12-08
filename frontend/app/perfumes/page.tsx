@@ -1,12 +1,17 @@
 import { perfumes } from "@/lib/dummy_data"
 import PerfumeCard from "@/components/perfumes/perfume-card"
+import PageHeader from "@/components/ui/page-header"
+import PerfumeFilters from "@/components/perfumes/perfume-filters"
 
 const PerfumesPage = () => {
     return (
-        <main className="container">
-            <h1 className="text-9xl">
-                Perfumes
-            </h1>
+        <main className="container space-y-14">
+            <PageHeader
+                header="Perfumes"
+                description="10 results in total"
+            />
+
+            <PerfumeFilters />
 
             <section className="grid grid-cols-3 gap-4">
                 {
