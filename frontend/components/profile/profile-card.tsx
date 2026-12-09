@@ -10,7 +10,7 @@ const ProfileCard = ({ title, number }: ProfileCardProps) => {
                 { title }
             </p>
 
-            <h2 className="text-5xl mt-2">
+            <h2 className="text-5xl mt-1">
                 { number }
             </h2>
         </div>

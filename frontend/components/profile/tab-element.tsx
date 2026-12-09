@@ -1,18 +1,22 @@
-import Link from "next/link";
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 interface TabElementProps {
     link: string
     title: string
 }
 
-const TabElement = ({  }) => {
+const TabElement = ({ link, title }: TabElementProps) => {
+    const pathname = usePathname()
+
     return (
         <Link
-            href={ tabElement.link }
-            key={ tabElement.link }
-            className="px-1 py-3 text-text-muted"
+            href={ link }
+            className={`px-1 py-2 border-b ${ pathname === link ? "border-primary text-primary pointer-events-none" : "border-background text-text-muted" }`}
         >
-            { tabElement.title }
+            { title }
         </Link>
     )
 }

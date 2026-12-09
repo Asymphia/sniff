@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TabElement from "@/components/profile/tab-element"
 
 const Tabs = () => {
     const tabElements = [
@@ -9,16 +9,10 @@ const Tabs = () => {
     ]
 
     return (
-        <div className="border-b border-border py-1 flex items-center gap-3">
+        <div className="border-b border-border py-2 flex items-center gap-3">
             {
                 tabElements.map(tabElement => (
-                    <Link
-                        href={ tabElement.link }
-                        key={ tabElement.link }
-                        className="px-1 py-3 text-text-muted"
-                    >
-                        { tabElement.title }
-                    </Link>
+                    <TabElement link={ tabElement.link } title={ tabElement.title } key={ tabElement.link } />
                 ))
             }
         </div>
