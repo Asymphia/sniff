@@ -1,8 +1,8 @@
 import Table from "@/components/profile/table/table"
-import PerfumeTableRow from "@/components/profile/table/perfume-table-row";
-import {perfumes} from "@/lib/dummy_data";
-import TableButtons from "@/components/profile/table/table-buttons";
-import Stars from "@/components/perfumes/stars";
+import PerfumeTableRow from "@/components/profile/table/perfume-table-row"
+import { perfumes } from "@/lib/dummy_data"
+import TableButtons from "@/components/profile/table/table-buttons"
+import Stars from "@/components/perfumes/stars"
 
 const RatingsPage = () => {
     const tableHeaders = [
