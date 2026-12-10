@@ -7,12 +7,15 @@ interface ButtonProps {
     size?: "small" | "big"
     onClick?: () => void
     className?: string
+    style?: "primary" | "secondary"
 }
 
-const Button = ({ children, size="big", onClick, className="" }: ButtonProps) => {
+const Button = ({ children, size="big", onClick, className="", style="primary" }: ButtonProps) => {
+    const styles = style === "primary" ? "bg-primary text-background border-primary" : "bg-background text-primary border-border"
+
     return (
         <button
-            className={`border border-primary bg-primary text-background rounded-full leading-tight
+            className={`border rounded-full leading-tight ${ styles }
                 ${ size === "small" ? "px-6 py-1.5 pb-2" : "px-7 py-3 pb-3.5" } ${ className }`}
             onClick={ onClick }
         >

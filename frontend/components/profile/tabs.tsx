@@ -9,7 +9,7 @@ const Tabs = () => {
     ]
 
     return (
-        <div className="border-b border-border py-2 flex items-center gap-3 mb-0">
+        <div className="border-b border-border py-2 flex items-center gap-5 mb-0">
             {
                 tabElements.map(tabElement => (
                     <TabElement link={ tabElement.link } title={ tabElement.title } key={ tabElement.link } />

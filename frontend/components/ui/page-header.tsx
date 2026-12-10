@@ -1,12 +1,13 @@
 interface PageHeaderProps {
     header: string
     description?: string
+    className?: string
 }
 
-const PageHeader = ({ header, description }: PageHeaderProps) => {
+const PageHeader = ({ header, description, className="" }: PageHeaderProps) => {
     return (
-        <header>
-            <h1 className="text-9xl mb-3">
+        <header className={ className }>
+            <h1 className="text-9xl mb-5">
                 { header }
             </h1>
 

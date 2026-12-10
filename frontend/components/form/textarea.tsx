@@ -1,29 +1,29 @@
-interface InputProps {
+import { formElementStyles } from "@/components/form/styles"
+
+interface TextareaProps {
     label: string
-    type?: "text" | "password" | "email"
     placeholder?: string
     name?: string
     value?: string
     defaultValue?: string
 }
 
-const Input = ({ label, type="text", placeholder, name, value, defaultValue }: InputProps) => {
+const Textarea = ({ label, placeholder, name, value, defaultValue }: TextareaProps) => {
     return (
         <label className="w-full">
             <p className="text-sm text-text-muted">
                 { label }
             </p>
 
-            <input
-                type={ type }
+            <textarea
                 placeholder={ placeholder }
                 name={ name }
                 value={ value }
                 defaultValue={ defaultValue }
-                className="border-b border-border text-text-muted placeholder:text-text-muted py-2 w-full"
+                className={ formElementStyles }
             />
         </label>
     )
 }
 
-export default Input
+export default Textarea

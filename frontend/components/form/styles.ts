@@ -1,0 +1,1 @@
+export const formElementStyles = "border-b border-border text-text-muted placeholder:text-text-muted py-2 w-full"

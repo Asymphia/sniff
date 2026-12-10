@@ -1,6 +1,6 @@
 import Button from "../ui/button"
 import Link from "next/link"
-import Input from "@/components/ui/input"
+import Input from "@/components/form/input"
 
 const RegisterForm = () => {
     return (
