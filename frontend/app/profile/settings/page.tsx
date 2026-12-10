@@ -9,7 +9,7 @@ const SettingsPage = () => {
                 <AccountDetailsForm />
             </SettingsGrid>
 
-            <SettingsGrid header="Password" text="Use at least 8 characters.">
+            <SettingsGrid header="Password" text="Use at least 8 characters." className="border-none">
                 <PasswordForm />
             </SettingsGrid>
         </section>
