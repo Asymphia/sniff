@@ -3,8 +3,8 @@ import Button from "@/components/ui/button"
 
 const AccountDetailsForm = () => {
     return (
-        <form className="space-y-5">
-            <div className="grid grid-cols-2 gap-5">
+        <form className="flex flex-col gap-7">
+            <div className="grid grid-cols-2 gap-7">
                 <Input label="Name" type="text" placeholder="John" />
 
                 <Input label="Surname" type="text" placeholder="Doe" />
@@ -12,7 +12,7 @@ const AccountDetailsForm = () => {
 
             <Input label="E-mail address" type="email" placeholder="john@doe.com" />
 
-            <Button className="mt-8">
+            <Button className="mt-1 w-fit">
                 Save changes
             </Button>
         </form>

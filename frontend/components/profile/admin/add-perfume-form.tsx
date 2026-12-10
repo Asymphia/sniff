@@ -32,7 +32,7 @@ const AddPerfumeForm = () => {
 
             <Textarea label="Description" />
 
-            <Button className="mt-3 w-fit">
+            <Button className="mt-1 w-fit">
                 Add perfume
             </Button>
         </form>

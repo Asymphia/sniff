@@ -9,7 +9,7 @@ interface SettingsGridProps {
 
 const SettingsGrid = ({ header, text, children, className="" }: SettingsGridProps) => {
     return (
-        <div className={`grid grid-cols-[1fr_2fr] gap-24 py-12 border-b border-border ${ className }`}>
+        <div className={`grid grid-cols-[1fr_2.5fr] gap-24 py-12 border-b border-border ${ className }`}>
             <header>
                 <h2 className="text-2xl">
                     { header }
