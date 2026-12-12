@@ -9,8 +9,8 @@ const SimilarPerfumes = ({ scentFamily }: SimilarPerfumesProps) => {
     const similarPerfumes = perfumes.filter(p => p.scent === scentFamily).slice(0, 3)
 
     return (
-        <section className="my-30">
-            <h2 className="text-5xl mb-8">
+        <section className="mt-26">
+            <h2 className="text-5xl mb-9">
                 More { scentFamily[0].toLowerCase() + scentFamily.slice(1) } scents
             </h2>
 

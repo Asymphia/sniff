@@ -15,7 +15,7 @@ const SinglePerfumePage = async ({ params }: { params: Promise<{ slug: number }>
     }
 
     return (
-        <div className="container space-y-8 my-28">
+        <div className="container space-y-8 mt-19 mb-32">
             <Link href="/perfumes" className="flex items-center gap-2 text-text-muted">
                 <ChevronLeftIcon className="size-4" />
                 Back to perfumes
