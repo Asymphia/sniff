@@ -1,21 +1,13 @@
 import { Perfume } from "@/lib/dummy_data"
-import Image from "next/image"
-import { HeartIcon } from "@heroicons/react/24/outline"
+import PerfumeImage from "@/components/perfumes/perfume-image"
 
 const PerfumeCard = ({ perfume }: { perfume: Perfume }) => {
     return (
         <div>
-            <div className="bg-tile rounded-md aspect-5/6 flex items-end relative">
-                <Image
-                    src={ perfume.image }
-                    alt={`${ perfume.brand } - ${ perfume.name }`}
-                    className="drop-shadow-[0_15px_20px_rgba(0,0,0,.6)]"
-                />
-
-                <div className="p-1 rounded-full bg-background absolute top-3 right-3">
-                    <HeartIcon className="size-5" />
-                </div>
-            </div>
+            <PerfumeImage
+                image={ perfume.image }
+                alt={`${ perfume.name } by ${ perfume.brand }`}
+            />
 
             <div className="mt-3 flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2">
