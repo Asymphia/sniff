@@ -1,18 +1,16 @@
 import Image, { StaticImageData } from "next/image"
-import { HeartIcon } from "@heroicons/react/24/outline"
+import HeartButton from "@/components/perfumes/heart-button"
 
-const PerfumeImage = ({ image, alt }: { image: StaticImageData, alt: string }) => {
+const PerfumeImage = ({ image, alt, isFavourite }: { image: StaticImageData, alt: string, isFavourite: boolean }) => {
     return (
-        <div className="bg-tile rounded-md aspect-5/6 flex items-end relative">
+        <div className="bg-tile group-hover:bg-[#222223] rounded-md aspect-5/6 flex items-end relative animate">
             <Image
                 src={ image }
                 alt={ alt }
-                className="drop-shadow-[0_15px_20px_rgba(0,0,0,.6)] w-full"
+                className="drop-shadow-[0_15px_20px_rgba(0,0,0,.6)] w-full animate group-hover:scale-102 group-hover:-translate-y-2"
             />
 
-            <div className="p-1 rounded-full bg-background absolute top-3 right-3">
-                <HeartIcon className="size-5" />
-            </div>
+            <HeartButton isFavourite={ isFavourite } />
         </div>
     )
 }

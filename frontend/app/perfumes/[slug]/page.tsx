@@ -5,10 +5,10 @@ import { notFound } from "next/navigation"
 import PerfumeDetails from "@/components/perfumes/single-perfume/perfume-details"
 import SimilarPerfumes from "@/components/perfumes/single-perfume/similar-perfumes"
 
-const SinglePerfumePage = async ({ params }: { params: Promise<{ slug: number }> }) => {
+const SinglePerfumePage = async ({ params }: { params: Promise<{ slug: string }> }) => {
     const { slug } = await params
-    /* TODO: slug instad of id */
-    const perfume = perfumes[slug]
+    /* TODO: slug instad of name */
+    const perfume = perfumes.find(p => p.name.toLowerCase() === slug.toLowerCase())
 
     if(!perfume) {
         notFound()

@@ -1,17 +1,19 @@
 import { Perfume } from "@/lib/dummy_data"
 import PerfumeImage from "@/components/perfumes/perfume-image"
+import Link from "next/link"
 
 const PerfumeCard = ({ perfume }: { perfume: Perfume }) => {
     return (
-        <div>
+        <Link className="group opacity-100!" href={`/perfumes/${ perfume.name.toLowerCase() }`}>
             <PerfumeImage
                 image={ perfume.image }
                 alt={`${ perfume.name } by ${ perfume.brand }`}
+                isFavourite={ perfume.isFavourite }
             />
 
             <div className="mt-3 flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-semibold">
+                    <h2 className="font-semibold group-hover:underline underline-offset-2">
                         { perfume.name }
                     </h2>
 
@@ -42,7 +44,7 @@ const PerfumeCard = ({ perfume }: { perfume: Perfume }) => {
                     </div>
                 </div>
             </div>
-        </div>
+        </Link>
     )
 }
 

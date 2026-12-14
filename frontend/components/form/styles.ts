@@ -1,1 +1,1 @@
-export const formElementStyles = "border-b border-border text-text-muted placeholder:text-text-muted py-2 w-full"
+export const formElementStyles = "animate border-b border-border text-primary placeholder:text-text-muted py-2 w-full hover:border-primary/60 focus:border-primary"

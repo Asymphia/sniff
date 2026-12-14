@@ -38,7 +38,7 @@ const ScentFamily = () => {
                                 onMouseEnter={ () => onHover(family) }
                                 onMouseLeave={ () => setCurrentHover(null) }
                             >
-                                <h3 className={`text-9xl transition-opacity duration-300 ${ currentHover === null || currentHover.name === family.name ? "opacity-100" : "opacity-20" }`}>
+                                <h3 className={`text-9xl animate ${ currentHover === null || currentHover.name === family.name ? "opacity-100" : "opacity-20" }`}>
                                     { family.name }
                                 </h3>
 

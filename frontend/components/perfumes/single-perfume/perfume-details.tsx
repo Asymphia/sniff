@@ -22,6 +22,7 @@ const PerfumeDetails = ({ perfume }: { perfume: Perfume }) => {
                 <PerfumeImage
                     image={ perfume.image }
                     alt={`${ perfume.name } by ${ perfume.brand }`}
+                    isFavourite={ perfume.isFavourite }
                 />
             </div>
 
