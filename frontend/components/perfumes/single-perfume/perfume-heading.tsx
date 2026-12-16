@@ -1,7 +1,7 @@
 const PerfumeHeading = ({ name, brand }: { name: string, brand: string }) => {
     return (
         <header>
-            <p className="text-text-muted text-sm">
+            <p className="text-text-muted">
                 { brand }
             </p>
 
