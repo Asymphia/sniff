@@ -1,0 +1,172 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  firstName String
+  lastName  String
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  favourites Favourite[]
+  comments   Comment[]
+  ratings    Rating[]
+
+  @@index([role])
+}
+
+enum Gender {
+  WOMAN
+  MEN
+  UNISEX
+}
+
+model Perfume {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  gender      Gender
+  releaseYear Int
+  description String
+  imageUrl    String
+  createdAt   DateTime @default(now())
+
+  brandId Int
+  brand   Brand @relation(fields: [brandId], references: [id])
+
+  perfumeNote PerfumeNote[]
+  ratings     Rating[]
+  favourites  Favourite[]
+  comments    Comment[]
+
+  @@index([gender])
+  @@index([brandId])
+  @@index([releaseYear])
+  @@index([name])
+}
+
+model Brand {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  perfumes Perfume[]
+}
+
+model Accord {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  color     String
+  createdAt DateTime @default(now())
+
+  notes Note[]
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  imageUrl  String
+  createdAt DateTime @default(now())
+
+  accordId Int
+  accord   Accord @relation(fields: [accordId], references: [id])
+
+  perfumeNote PerfumeNote[]
+
+  @@index([accordId])
+}
+
+enum NoteType {
+  TOP
+  HEART
+  BASE
+}
+
+model PerfumeNote {
+  type NoteType
+
+  noteId Int
+  note   Note @relation(fields: [noteId], references: [id])
+
+  perfumeId Int
+  perfume   Perfume @relation(fields: [perfumeId], references: [id])
+
+  @@unique([noteId, perfumeId])
+  @@index([perfumeId])
+  @@index([type])
+}
+
+enum TimeOfDay {
+  DAY
+  EVENING
+}
+
+enum Seasons {
+  SPRING
+  SUMMER
+  FALL
+  WINTER
+}
+
+model Rating {
+  id         Int       @id @default(autoincrement())
+  value      Int
+  longevity  Int
+  projection Int
+  timeOfDay  TimeOfDay
+  seasons    Seasons
+  createdAt  DateTime  @default(now())
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  perfumeId Int
+  perfume   Perfume @relation(fields: [perfumeId], references: [id])
+
+  @@unique([userId, perfumeId])
+  @@index([perfumeId])
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  perfumeId Int
+  perfume   Perfume @relation(fields: [perfumeId], references: [id])
+
+  @@unique([userId, perfumeId])
+}
+
+model Favourite {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  perfumeId Int
+  perfume   Perfume @relation(fields: [perfumeId], references: [id])
+
+  @@unique([userId, perfumeId])
+  @@index([perfumeId])
+}
