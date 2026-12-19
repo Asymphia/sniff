@@ -23,6 +23,14 @@ const NavButtons = async () => {
     if (user) {
         children = (
             <>
+                {
+                    user.role === "ADMIN" && (
+                        <Link href="/admin" className="text-text-muted py-2">
+                            Admin
+                        </Link>
+                    )
+                }
+
                 <Link href="/profile" className="text-text-muted py-2">
                     Profile
                 </Link>
