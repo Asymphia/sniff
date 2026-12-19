@@ -28,7 +28,7 @@ const RateScent = async () => {
                         </p>
 
                         <Link href="/login">
-                            <Button>
+                            <Button size="small">
                                 Log in
                             </Button>
                         </Link>

@@ -1,6 +1,7 @@
 import Button from "@/components/ui/button"
 import Link from "next/link"
 import { getCurrentUser } from "@/lib/auth/session"
+import LogoutButton from "@/components/layout/logout-button"
 
 const NavButtons = async () => {
     const user = await getCurrentUser()
@@ -30,9 +31,7 @@ const NavButtons = async () => {
                     Settings
                 </Link>
 
-                <Button size="small">
-                    Logout
-                </Button>
+                <LogoutButton />
             </>
         )
     }

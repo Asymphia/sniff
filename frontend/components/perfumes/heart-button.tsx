@@ -1,7 +1,7 @@
 "use client"
 
 import { HeartIcon } from "@heroicons/react/24/outline"
-import {useState} from "react";
+import { useState } from "react"
 import type { MouseEvent } from "react"
 
 const HeartButton = ({ isFavourite }: { isFavourite: boolean }) => {

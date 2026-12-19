@@ -41,6 +41,7 @@ const LoginForm = () => {
             <Input
                 label="Password"
                 type="password"
+                name="password"
                 error={ state.errors?.password?.[0] }
             />
 

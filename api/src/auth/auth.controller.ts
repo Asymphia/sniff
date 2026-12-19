@@ -27,4 +27,12 @@ export class AuthController {
         const { session } = await this.signInService.signIn(user.id.toString(), { method: 'password' })
         return { mfaRequired: session.mfa === 'pending' }
     }
+
+    @Post('logout')
+    @HttpCode(204)
+    async logout() {
+        if (!(await this.signInService.signOut())) {
+            throw new UnauthorizedException()
+        }
+    }
 }

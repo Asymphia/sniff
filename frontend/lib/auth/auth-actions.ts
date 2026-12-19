@@ -1,6 +1,9 @@
+"use server"
+
 import { loginSchema, registerSchema } from "@/lib/auth/auth-schemas"
 import { z } from "zod"
 import { api, ApiError } from "@/lib/api"
+import { redirect } from "next/navigation"
 
 export type FormState = {
     ok?: boolean
@@ -119,4 +122,12 @@ export const registerAction = async (_prev: FormState, formData: FormData): Prom
     }
 
     return { ok: true }
+}
+
+export const logoutAction = async () => {
+    await api("/auth/logout", {
+        method: "POST"
+    })
+
+    redirect("/")
 }
