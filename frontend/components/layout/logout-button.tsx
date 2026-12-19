@@ -1,13 +1,30 @@
+"use client"
+
 import Button from "@/components/ui/button"
-import { logoutAction } from "@/lib/auth/auth-actions"
+import { useRouter } from "next/navigation"
+import { useTransition } from "react"
 
 const LogoutButton = () => {
+    const router = useRouter()
+    const [pending, startTransition] = useTransition()
+
+    const logout = () => {
+        startTransition(async () => {
+            const res = await fetch("/backend/auth/logout", {
+                method: "POST",
+            })
+
+            if (!res.ok) return
+
+            router.replace("/")
+            router.refresh()
+        })
+    }
+
     return (
-        <form action={ logoutAction }>
-            <Button size="small" type="submit">
-                Logout
-            </Button>
-        </form>
+        <Button size="small" onClick={ logout } disabled={ pending }>
+            { pending ? "Logging out..." : "Logout" }
+        </Button>
     )
 }
 
