@@ -9,7 +9,7 @@ interface PerfumeDetailsGridProps {
 
 const PerfumeDetailsGrid = ({ items }: PerfumeDetailsGridProps) => {
     return (
-        <div className="border-y border-border py-4 space-y-2">
+        <div className="border-y border-border py-4 space-y-2 mt-9">
             {
                 items.map(item => (
                     <div key={ item.label } className="grid grid-cols-[1fr_6fr] gap-4">

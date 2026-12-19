@@ -74,13 +74,15 @@ const PerfumeDetails = ({ perfume }: { perfume: Perfume }) => {
             </div>
 
             <div className="space-y-8">
-                <PerfumeHeading name={ perfume.name } brand={ perfume.brand } />
+                <div className="space-y-5">
+                    <PerfumeHeading name={ perfume.name } brand={ perfume.brand } />
 
-                <PerfumeRating ratings={ perfume.numOfRatings } stars={ perfume.rating } />
+                    <PerfumeRating ratings={ perfume.numOfRatings } stars={ perfume.rating } />
 
-                <p className="text-xl">
-                    { perfume.description }
-                </p>
+                    <p className="text-xl">
+                        { perfume.description }
+                    </p>
+                </div>
 
                 <PerfumeDetailsGrid items={ perfumeDetails } />
 
