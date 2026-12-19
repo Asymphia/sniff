@@ -1,5 +1,5 @@
 interface SwitchButtonProps {
-    element: string
+    element: string | number
     isActive: boolean
 }
 

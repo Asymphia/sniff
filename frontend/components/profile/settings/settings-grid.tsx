@@ -2,12 +2,12 @@ import { ReactNode } from "react"
 
 interface SettingsGridProps {
     header: string
-    text: string
+    text?: string
     children: ReactNode
     className?: string
 }
 
-const SettingsGrid = ({ header, text, children, className="" }: SettingsGridProps) => {
+const SettingsGrid = ({ header, text="", children, className="" }: SettingsGridProps) => {
     return (
         <div className={`grid grid-cols-[1fr_2.5fr] gap-24 py-12 border-b border-border ${ className }`}>
             <header>
@@ -15,9 +15,13 @@ const SettingsGrid = ({ header, text, children, className="" }: SettingsGridProp
                     { header }
                 </h2>
 
-                <p className="text-text-muted">
-                    { text }
-                </p>
+                {
+                    text && (
+                        <p className="text-text-muted">
+                            { text }
+                        </p>
+                    )
+                }
             </header>
 
             { children }

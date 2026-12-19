@@ -1,19 +1,45 @@
-"use client"
-
 import Button from "@/components/ui/button"
 import Link from "next/link"
-import { redirect } from "next/navigation"
+import { getCurrentUser } from "@/lib/auth/session"
 
-const NavButtons = () => {
-    return (
-        <div className="flex items-center gap-3 ml-auto">
+const NavButtons = async () => {
+    const user = await getCurrentUser()
+
+    let children = (
+        <>
             <Link href="/login" className="text-text-muted p-2">
                 Log in
             </Link>
 
-            <Button size="small" onClick={ () => redirect("/register") }>
-                Join
-            </Button>
+            <Link href="/register">
+                <Button size="small">
+                    Join
+                </Button>
+            </Link>
+        </>
+    )
+
+    if (user) {
+        children = (
+            <>
+                <Link href="/profile" className="text-text-muted px-2">
+                    Profile
+                </Link>
+
+                <Link href="/profile/settings" className="text-text-muted px-2 mr-3">
+                    Settings
+                </Link>
+
+                <Button size="small">
+                    Logout
+                </Button>
+            </>
+        )
+    }
+
+    return (
+        <div className="flex items-center gap-3 ml-auto">
+            { children }
         </div>
     )
 }

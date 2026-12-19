@@ -1,7 +1,7 @@
 import { formElementStyles } from "@/components/form/styles"
 
 interface TextareaProps {
-    label: string
+    label?: string
     placeholder?: string
     name?: string
     value?: string
@@ -11,9 +11,13 @@ interface TextareaProps {
 const Textarea = ({ label, placeholder, name, value, defaultValue }: TextareaProps) => {
     return (
         <label className="w-full">
-            <p className="text-sm text-text-muted">
-                { label }
-            </p>
+            {
+                label && (
+                    <p className="text-sm text-text-muted">
+                        { label }
+                    </p>
+                )
+            }
 
             <textarea
                 placeholder={ placeholder }
