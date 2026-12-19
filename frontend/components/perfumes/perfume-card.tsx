@@ -1,4 +1,4 @@
-import { Perfume } from "@/lib/dummy_data"
+import { Perfume } from "@/lib/perfume/perfume-types"
 import PerfumeImage from "@/components/perfumes/perfume-image"
 import Link from "next/link"
 
@@ -6,9 +6,8 @@ const PerfumeCard = ({ perfume }: { perfume: Perfume }) => {
     return (
         <Link className="group opacity-100!" href={`/perfumes/${ perfume.name.toLowerCase() }`}>
             <PerfumeImage
-                image={ perfume.image }
+                image={ perfume.imageUrl }
                 alt={`${ perfume.name } by ${ perfume.brand }`}
-                isFavourite={ perfume.isFavourite }
             />
 
             <div className="mt-3 flex flex-col gap-1">
@@ -18,18 +17,18 @@ const PerfumeCard = ({ perfume }: { perfume: Perfume }) => {
                     </h2>
 
                     <p className="font-semibold shrink-0">
-                        { perfume.rating }
+                        { perfume.averageRating }
                     </p>
                 </div>
 
                 <div>
                     <div className="flex items-center justify-between gap-2">
                         <p className="text-sm text-text-muted">
-                            { perfume.brand }
+                            { perfume.brand.name }
                         </p>
 
                         <p className="text-sm text-right text-text-muted">
-                            { perfume.scent }
+                            { perfume.mainAccord }
                         </p>
                     </div>
 
@@ -39,7 +38,7 @@ const PerfumeCard = ({ perfume }: { perfume: Perfume }) => {
                         </p>
 
                         <p className="text-sm text-right text-text-muted">
-                            { perfume.year }
+                            { perfume.releaseYear }
                         </p>
                     </div>
                 </div>

@@ -17,7 +17,7 @@ const TopRated = () => {
                 </Link>
             </div>
 
-            <PerfumeGrid perfumes={ topRated } />
+            {/*<PerfumeGrid perfumes={ topRated } />*/}
         </section>
     )
 }

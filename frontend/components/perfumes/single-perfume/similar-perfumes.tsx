@@ -14,7 +14,7 @@ const SimilarPerfumes = ({ scentFamily }: SimilarPerfumesProps) => {
                 More { scentFamily[0].toLowerCase() + scentFamily.slice(1) } scents
             </h2>
 
-            <PerfumeGrid perfumes={ similarPerfumes } />
+            {/*<PerfumeGrid perfumes={ similarPerfumes } />*/}
         </section>
     )
 }

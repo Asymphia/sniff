@@ -1,4 +1,4 @@
-import { Perfume } from "@/lib/dummy_data"
+import { Perfume } from "@/lib/perfume/perfume-types"
 import PerfumeCard from "@/components/perfumes/perfume-card"
 
 const PerfumeGrid = ({ perfumes }: { perfumes: Perfume[] }) => {

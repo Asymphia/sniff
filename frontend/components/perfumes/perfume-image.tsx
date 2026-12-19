@@ -1,10 +1,10 @@
 "use client"
 
-import Image, { StaticImageData } from "next/image"
+import Image from "next/image"
 import HeartButton from "@/components/perfumes/heart-button"
 import { useEffect, useState } from "react"
 
-const PerfumeImage = ({ image, alt, isFavourite }: { image: StaticImageData, alt: string, isFavourite: boolean }) => {
+const PerfumeImage = ({ image, alt }: { image: string, alt: string }) => {
     const [user, setUser] = useState<boolean>(false)
 
     useEffect(() => {
@@ -22,7 +22,7 @@ const PerfumeImage = ({ image, alt, isFavourite }: { image: StaticImageData, alt
             />
 
             {
-                user && <HeartButton isFavourite={ isFavourite } />
+                user && <HeartButton isFavourite={ true } />
             }
         </div>
     )

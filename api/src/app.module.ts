@@ -5,6 +5,7 @@ import { PrismaModule } from './prisma/prisma.module.js'
 import { UsersModule } from './users/users.module.js'
 import { AuthModule } from './auth/auth.module.js'
 import { AuthenticationModule } from "@nestjs/authentication"
+import { PerfumesModule } from './perfumes/perfumes.module.js';
 
 @Module({
   imports: [PrismaModule, AuthenticationModule.forRoot({
@@ -12,7 +13,7 @@ import { AuthenticationModule } from "@nestjs/authentication"
       absoluteTtl: '14d',
       idleTtl: '3d'
     }
-  }), UsersModule, AuthModule],
+  }), UsersModule, AuthModule, PerfumesModule],
   controllers: [AppController],
   providers: [AppService],
 })

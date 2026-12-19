@@ -50,7 +50,7 @@ const ScentFamily = () => {
                     }
                 </div>
 
-                <PerfumeCard perfume={ active.featuredPerfume } />
+                {/*<PerfumeCard perfume={ active.featuredPerfume } />*/}
             </div>
         </section>
     )

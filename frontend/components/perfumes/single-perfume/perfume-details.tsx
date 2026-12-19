@@ -67,9 +67,8 @@ const PerfumeDetails = ({ perfume }: { perfume: Perfume }) => {
         <section className="grid grid-cols-[1fr_1.2fr] items-start gap-22 relative">
             <div className="sticky top-16 left-0 right-0">
                 <PerfumeImage
-                    image={ perfume.image }
+                    image="placeholder"
                     alt={`${ perfume.name } by ${ perfume.brand }`}
-                    isFavourite={ perfume.isFavourite }
                 />
             </div>
 
