@@ -1,6 +1,5 @@
 import { cache } from "react"
 import { cookies } from "next/headers"
-import { redirect } from "next/navigation"
 
 export type User = {
     id: number
@@ -8,6 +7,7 @@ export type User = {
     lastName: string
     email: string
     role: "USER" | "ADMIN"
+    createdAt: string
 }
 
 export const getCurrentUser = cache(async (): Promise<User | null> => {
@@ -32,23 +32,3 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
         return null
     }
 })
-
-export const requireUser = async (): Promise<User> => {
-    const user = await getCurrentUser()
-
-    if (!user) {
-        redirect("/login")
-    }
-
-    return user
-}
-
-export const requireAdmin = async (): Promise<User> => {
-    const user = await requireUser()
-
-    if (user.role !== "ADMIN") {
-        redirect("/")
-    }
-
-    return user
-}

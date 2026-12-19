@@ -23,11 +23,11 @@ const NavButtons = async () => {
     if (user) {
         children = (
             <>
-                <Link href="/profile" className="text-text-muted px-2">
+                <Link href="/profile" className="text-text-muted py-2">
                     Profile
                 </Link>
 
-                <Link href="/profile/settings" className="text-text-muted px-2 mr-3">
+                <Link href="/profile/settings" className="text-text-muted py-2 mr-3">
                     Settings
                 </Link>
 

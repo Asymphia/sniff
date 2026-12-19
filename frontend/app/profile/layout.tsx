@@ -4,6 +4,7 @@ import Tabs from "@/components/profile/tabs"
 import PageHeader from "@/components/ui/page-header"
 import { getCurrentUser } from "@/lib/auth/session"
 import { redirect } from "next/navigation"
+import { formatDate } from "@/lib/date-helper"
 
 const ProfileLayout = async ({ children }: { children: ReactNode }) => {
     const user = await getCurrentUser()
@@ -15,8 +16,8 @@ const ProfileLayout = async ({ children }: { children: ReactNode }) => {
     return (
         <div className="my-32 container space-y-14">
             <PageHeader
-                header="Anna Kowalska"
-                description="anna.kowalska@example.com, member since 5 December 2026"
+                header={`${ user.firstName } ${ user.lastName }`}
+                description={`${ user.email }, member since ${ formatDate(user.createdAt) }`}
             />
 
             <ProfileCardGrid />
