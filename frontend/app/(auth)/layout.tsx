@@ -1,6 +1,14 @@
 import { ReactNode } from "react"
+import { getCurrentUser } from "@/lib/auth/session"
+import { redirect } from "next/navigation"
 
-const AuthLayout = ({ children }: { children: ReactNode }) => {
+const AuthLayout = async ({ children }: { children: ReactNode }) => {
+    const user = await getCurrentUser()
+
+    if (user) {
+        redirect("/profile")
+    }
+
     return (
         <div className="container grid grid-cols-[1fr_1.2fr] gap-20 min-h-[91vh] my-16">
             <div className="flex flex-col justify-center">

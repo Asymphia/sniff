@@ -1,17 +1,52 @@
-import Button from "../ui/button"
+"use client"
+
 import Link from "next/link"
 import Input from "@/components/form/input"
+import { useActionState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { FormState, loginAction } from "@/lib/auth/auth-actions"
+import SubmitButton from "@/components/form/submit-button"
+import ErrorMessage from "@/components/form/error-message"
+
+const initialState: FormState = {}
 
 const LoginForm = () => {
+    const router = useRouter()
+    const [state, formAction] = useActionState(loginAction, initialState)
+
+    useEffect(() => {
+        if (state.ok) {
+            router.replace("/profile")
+            router.refresh()
+        }
+    }, [state.ok, router])
+
     return (
-        <form className="flex flex-col gap-5">
-            <Input label="E-mail address" type="email" placeholder="john@doe.com" />
+        <form
+            className="flex flex-col gap-5"
+            action={ formAction }
+            noValidate
+        >
+            <ErrorMessage error={ state.message } />
 
-            <Input label="Password" type="password" />
+            <Input
+                label="E-mail address"
+                type="email"
+                placeholder="john@doe.com"
+                name="email"
+                defaultValue={ state.values?.email }
+                error={ state.errors?.email?.[0] }
+            />
 
-            <Button className="w-full mt-2">
+            <Input
+                label="Password"
+                type="password"
+                error={ state.errors?.password?.[0] }
+            />
+
+            <SubmitButton className="w-full mt-2" pendingText="Logging in...">
                 Log in
-            </Button>
+            </SubmitButton>
 
             <p className="text-text-muted text-sm mt-4">
                 Don’t have an account? {" "}

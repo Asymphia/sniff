@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -9,10 +9,20 @@ const nextConfig: NextConfig = {
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+        as: "*.css"
+      }
+    }
   },
-};
+  async rewrites() {
+    return [
+      {
+        source: "/backend/:path*",
+        destination: `${ process.env.API_INTERNAL_URL }/:path*`,
+      }
+    ]
+  }
+}
 
-export default nextConfig;
+console.log("API_INTERNAL_URL:", process.env.API_INTERNAL_URL)
+
+export default nextConfig

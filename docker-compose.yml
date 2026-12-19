@@ -25,7 +25,7 @@ services:
       dockerfile: Dockerfile.dev
     container_name: sniff-api
     entrypoint: ["sh", "/scripts/dev-entrypoint.sh"]
-    command: ["npm", "run", "start:dev"] # nest start --watch
+    command: ["npm", "run", "start:dev"]
     environment:
       NODE_ENV: development
       PORT: 3000
@@ -33,9 +33,6 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?schema=public
       JWT_SECRET: ${JWT_SECRET}
       FRONTEND_URL: ${FRONTEND_URL}
-      # Jeśli na Windowsie (projekt poza WSL2) zmiany nie są wykrywane, odkomentuj:
-      # TSC_WATCHFILE: PriorityPollingInterval
-      # TSC_WATCHDIRECTORY: RecursiveDirectoryUsingDynamicPriorityPolling
     ports:
       - "${API_PORT:-3001}:3000"
     volumes:
@@ -57,9 +54,7 @@ services:
       NODE_ENV: development
       NEXT_TELEMETRY_DISABLED: "1"
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
-      API_INTERNAL_URL: http://api:3000/api
-      # Jeśli na Windowsie (projekt poza WSL2) HMR nie działa, odkomentuj:
-      # WATCHPACK_POLLING: "true"
+      API_INTERNAL_URL: http://api:3000
     ports:
       - "${FRONTEND_PORT:-3000}:3000"
     volumes:

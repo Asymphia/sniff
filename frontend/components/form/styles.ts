@@ -1,1 +1,2 @@
 export const formElementStyles = "animate border-b border-border text-primary placeholder:text-text-muted py-2 w-full hover:border-primary/60 focus:border-primary"
+export const errorFormElementStyles = "border-error text-error"
