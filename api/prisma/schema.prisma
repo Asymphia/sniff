@@ -36,26 +36,27 @@ enum Gender {
 }
 
 model Perfume {
-  id          Int      @id @default(autoincrement())
-  name        String
-  slug        String   @unique
-  gender      Gender
-  releaseYear Int
-  description String
-  imageUrl    String
-  createdAt   DateTime @default(now())
+  id            Int      @id @default(autoincrement())
+  name          String
+  slug          String   @unique
+  gender        Gender
+  releaseYear   Int
+  description   String
+  imageUrl      String
+  createdAt     DateTime @default(now())
+  averageRating Float    @default(0)
+  ratingsCount  Int      @default(0)
 
   brandId Int
-  brand   Brand @relation(fields: [brandId], references: [id])
+  brand   Brand @relation(fields: [brandId], references: [id], onDelete: Restrict)
 
   perfumeNote PerfumeNote[]
   ratings     Rating[]
   favourites  Favourite[]
   comments    Comment[]
 
-  @@index([gender])
-  @@index([brandId])
-  @@index([releaseYear])
+  @@unique([brandId, name])
+  @@index([brandId, gender, releaseYear])
   @@index([name])
 }
 
@@ -84,7 +85,7 @@ model Note {
   createdAt DateTime @default(now())
 
   accordId Int
-  accord   Accord @relation(fields: [accordId], references: [id])
+  accord   Accord @relation(fields: [accordId], references: [id], onDelete: Restrict)
 
   perfumeNote PerfumeNote[]
 
@@ -101,14 +102,13 @@ model PerfumeNote {
   type NoteType
 
   noteId Int
-  note   Note @relation(fields: [noteId], references: [id])
+  note   Note @relation(fields: [noteId], references: [id], onDelete: Restrict)
 
   perfumeId Int
-  perfume   Perfume @relation(fields: [perfumeId], references: [id])
+  perfume   Perfume @relation(fields: [perfumeId], references: [id], onDelete: Cascade)
 
-  @@unique([noteId, perfumeId])
-  @@index([perfumeId])
-  @@index([type])
+  @@id([perfumeId, noteId, type])
+  @@index([noteId])
 }
 
 enum TimeOfDay {
@@ -133,10 +133,10 @@ model Rating {
   createdAt  DateTime  @default(now())
 
   userId Int
-  user   User @relation(fields: [userId], references: [id])
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   perfumeId Int
-  perfume   Perfume @relation(fields: [perfumeId], references: [id])
+  perfume   Perfume @relation(fields: [perfumeId], references: [id], onDelete: Cascade)
 
   @@unique([userId, perfumeId])
   @@index([perfumeId])
@@ -149,12 +149,13 @@ model Comment {
   updatedAt DateTime @updatedAt
 
   userId Int
-  user   User @relation(fields: [userId], references: [id])
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   perfumeId Int
-  perfume   Perfume @relation(fields: [perfumeId], references: [id])
+  perfume   Perfume @relation(fields: [perfumeId], references: [id], onDelete: Cascade)
 
   @@unique([userId, perfumeId])
+  @@index([perfumeId, createdAt])
 }
 
 model Favourite {
@@ -162,11 +163,11 @@ model Favourite {
   createdAt DateTime @default(now())
 
   userId Int
-  user   User @relation(fields: [userId], references: [id])
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   perfumeId Int
-  perfume   Perfume @relation(fields: [perfumeId], references: [id])
+  perfume   Perfume @relation(fields: [perfumeId], references: [id], onDelete: Cascade)
 
   @@unique([userId, perfumeId])
-  @@index([perfumeId])
+  @@index([userId])
 }

@@ -1,0 +1,77 @@
+name: sniff
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: sniff-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile.dev
+    container_name: sniff-api
+    entrypoint: ["sh", "/scripts/dev-entrypoint.sh"]
+    command: ["npm", "run", "start:dev"] # nest start --watch
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      PRISMA: "true"
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?schema=public
+      JWT_SECRET: ${JWT_SECRET}
+      FRONTEND_URL: ${FRONTEND_URL}
+      # Jeśli na Windowsie (projekt poza WSL2) zmiany nie są wykrywane, odkomentuj:
+      # TSC_WATCHFILE: PriorityPollingInterval
+      # TSC_WATCHDIRECTORY: RecursiveDirectoryUsingDynamicPriorityPolling
+    ports:
+      - "${API_PORT:-3001}:3000"
+    volumes:
+      - ./api:/app
+      - api_node_modules:/app/node_modules
+      - ./docker/dev-entrypoint.sh:/scripts/dev-entrypoint.sh:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: sniff-frontend
+    entrypoint: ["sh", "/scripts/dev-entrypoint.sh"]
+    command: ["npm", "run", "dev", "--", "-H", "0.0.0.0", "-p", "3000"]
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+      API_INTERNAL_URL: http://api:3000/api
+      # Jeśli na Windowsie (projekt poza WSL2) HMR nie działa, odkomentuj:
+      # WATCHPACK_POLLING: "true"
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+      - frontend_next:/app/.next
+      - ./docker/dev-entrypoint.sh:/scripts/dev-entrypoint.sh:ro
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  api_node_modules:
+  frontend_node_modules:
+  frontend_next:
